@@ -1,0 +1,14 @@
+{
+  "config": {
+    // Every rule, with its default settings, except the line length.
+    "default": true,
+    "MD013": false
+  },
+  "ignores": [
+    "**/.git/**",
+    "**/node_modules/**",
+    "**/vendor/**",
+    "**/.venv/**",
+    ".claude/worktrees/**"
+  ]
+}
