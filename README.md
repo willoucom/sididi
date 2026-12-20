@@ -9,7 +9,7 @@ A base for spec-driven projects: a method to write the specs of an application, 
   - `.claude/rules/`: the rules that Claude Code loads in the project, one file per rule.
   - `.claude/skills/`: the Claude Code skills of the steps of the guide, `write-spec`, `review-spec`, `validate-spec`, `implement-spec` and `conformance-review`. Each one applies its step of `specs/guide.md` and does not restate it.
   - `specs/guide.md`: what a spec is, and how it is written, reviewed and validated, and leads to the code.
-  - `specs/glossary.md`: the terms of the method.
+  - `specs/glossary.md`: a template of the glossary, for the terms specific to the project.
   - `specs/structural/`, `specs/domain/`: one folder per family of spec, each with the template of its family, `_template.md`.
   - `design-system/README.md`: a template of the design system, whose elements the specs name.
 
