@@ -16,14 +16,32 @@ Domain-driven design gives the division of the application and its vocabulary. S
 
 The [glossary](glossary.md) defines the terms specific to the project. A spec uses each of them with that meaning. A word used in its usual meaning, or in the meaning that the platform of the application gives it, is not added to it.
 
+## Terms of the method
+
+A spec uses each of these terms with this meaning, in every project.
+
+| Term | Meaning |
+| --- | --- |
+| Spec | The document that describes a part of the application. |
+| Family | A category of specs: structural or domain. |
+| Structural | The family of the specs that describe the foundation of the application. |
+| Foundation | The technologies of the application, the location of its files and its base components. |
+| Base component | A part of the foundation with an observable behavior, that the application needs when it has no domain. |
+| Domain | A business domain of the application: the use cases that work on the same data, in the same terms. Also the family of the specs that each describe one. |
+| Data source | What provides data to a domain from outside the application, and translates them into the terms of this domain. |
+| Feature | A part of a domain whose states change independently of the other parts of this domain. |
+| Use case | A need of the user that the application answers. |
+| Design system | The rules, in `design-system/README.md`, that describe every visual element of the application, with its appearance and the rules of its use. |
+| Test bench | The tool that runs the application without human intervention, on fixed data. |
+
 ## Families
 
 The families form a hierarchy, from the lowest level to the highest.
 
 | Level | Family | Folder | What it describes |
 | --- | --- | --- | --- |
-| 1 | Structural | `specs/structural/` | The foundation of the application: its technologies, the location of its files and its base components. |
-| 2 | Domain | `specs/domain/` | A business domain of the application: the use cases that work on the same data, in the same terms. One domain per business domain, not per data source: two data sources that provide the same data plug into the same domain. |
+| 1 | Structural | `specs/structural/` | The foundation of the application. |
+| 2 | Domain | `specs/domain/` | A business domain of the application. One domain per business domain, not per data source: two data sources that provide the same data plug into the same domain. |
 
 A part of the application with an observable behavior that is not a domain belongs to the family that these questions give, in this order:
 
@@ -113,7 +131,7 @@ The function describes what the described part does: the data it receives, the r
 
 The display describes what the user sees and what they can do: the displayed elements, their content, their states, the possible actions and their effect.
 
-- The design system (`design-system/README.md`) describes every visual element of the application: its buttons, controls, forms and screens, with their appearance and the rules of their use. It is a set of rules, not code: a structural spec states the technology that draws it. A spec names the elements of the design system and does not describe their appearance. An element missing from the design system is added to it before a spec names it.
+- The design system is not code: a structural spec states the technology that draws it. A spec names the elements of the design system and does not describe their appearance. An element missing from the design system is added to it before a spec names it.
 - What the application does with an element is a behavior, described by a spec: the data it displays, their order, the effect of an action of the user.
 
   Example: the week grid is a control of the design system. That the calendar displays each event in the day of its start date is a requirement of the Calendar domain.
@@ -127,11 +145,11 @@ The display describes what the user sees and what they can do: the displayed ele
 
 - **Decisions** (structural): the technologies of the application and the location of its files. A decision is a requirement that applies at all times: "**D1.** The application shall be written in Rust. Verification: `Review`."
 - **Use cases** (domain): the needs of the user that the domain answers.
-- **Data sources** (domain): the data sources that plug into the domain. Each one translates its data into the terms of the domain, and only appears in the requirements through the data it provides.
-- **Feature** (domain): every behavior of a domain is defined in a feature. A domain has one feature per part whose states change independently of the other parts: two parts whose states always change together are one feature.
+- **Data sources** (domain): the data sources that plug into the domain. Each one only appears in the requirements through the data it provides.
+- **Feature** (domain): every behavior of a domain is defined in a feature. Two parts whose states always change together are one feature.
 
   Example: in the Calendar domain, an event appears and disappears when the data source provides or deletes it, while the displayed week changes when the user selects another week. Event and Week are two features.
-- **Definition** (feature): what the feature is and its scope in the domain, in one or two sentences, in the terms of the glossary. It contains no requirement.
+- **Definition** (feature): what the feature is and its scope in the domain, in one or two sentences, in the terms of the method and of the glossary. It contains no requirement.
 - **Life cycle** (structural, feature): the state changes of the described part. Its states are only defined there; the other parts refer to them by their name.
 
 ## Steps
@@ -150,7 +168,7 @@ One session does one step, except that steps 1 to 3 may share a session. The nex
 
 ### Comprehension prompt
 
-> Read the spec `<path>`, with `specs/glossary.md` for the meaning of its terms. These are the only documents you get: open no other file, follow none of the links of the spec, change nothing. The spec is closed: what no requirement states is not required.
+> Read the spec `<path>`, with the section Terms of the method of `specs/guide.md` and with `specs/glossary.md` for the meaning of its terms. These are the only texts you get: read no other section of `specs/guide.md`, open no other file, follow none of the links of the spec, change nothing. The spec is closed: what no requirement states is not required.
 >
 > For each requirement and each test, say in your own words what you understood: what must be true of the product, and how it is verified. When a sentence allows more than one reading, give each reading and say which one you would implement. Do not report defects and do not propose changes: only state your understanding.
 
