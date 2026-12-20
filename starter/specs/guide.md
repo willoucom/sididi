@@ -158,7 +158,7 @@ One session does one step, except that steps 1 to 3 may share a session. The nex
 
 1. **Writing.** Change the specs concerned directly, or create one from the template of its family. Check the draft against this guide before showing it. Ask the contributor about anything left open.
 2. **Review.** For each spec, start one agent with the comprehension prompt, then one agent with the feasibility prompt. Show both reports to the contributor, word for word.
-   - The contributor compares the comprehension report with what they meant. Each divergence, and each sentence read in more than one way, is an ambiguity, corrected in the spec. Nothing else is a defect.
+   - The contributor compares the comprehension report with what they meant. Each divergence is an ambiguity, corrected in the spec. A sentence read in more than one way is corrected in the spec only when the contributor judges that one of its readings would lead to a wrong implementation; its other readings are not defects. A correction first narrows or removes the sentence that allowed the wrong reading; it adds a requirement only when the behavior the contributor meant is stated nowhere. Nothing else is a defect.
    - Each item reported "blocked" by the feasibility agent is corrected in the spec.
    - After the corrections, step 2 starts again on the corrected spec, until neither report gives anything to correct.
 3. **Validation** by the contributor, one spec at a time, as defined below. After it, no question and no interpretation are left.
